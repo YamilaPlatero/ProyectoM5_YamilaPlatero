@@ -4,10 +4,13 @@ import type {
 } from "../schemas/create-commit.schema.js";
 import { ok, type ToolResult } from "../utils/error.js";
 import { githubRequest, octokit } from "../utils/github.js";
+import { logRequest } from "../utils/logger.js";
 
 export async function createCommitHandler(
   input: CreateCommitInput
 ): Promise<ToolResult<CreateCommitOutput>> {
+  logRequest("createCommitHandler", input);
+
   const { owner, repo, branch, message, files } = input;
   const ubicacion = `rama "${branch}" de ${owner}/${repo}`;
 

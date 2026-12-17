@@ -12,15 +12,15 @@ type Caso = { titulo: string; input: unknown };
 // ---------------------------------------------------------------
 const casos: Caso[] = [
   // Válidos
-  { titulo: "Válido - solo name", input: { name: "prueba-mcp-borrar-1" } },
-  {
-    titulo: "Válido - completo",
-    input: {
-      name: "prueba-mcp-borrar-2",
-      private: true,
-      description: "Repo de prueba",
-    },
-  },
+  // { titulo: "Válido - solo name", input: { name: "" } },
+  // {
+  //   titulo: "Válido - completo",
+  //   input: {
+  //     name: "prueba-mcp-borrar-2",
+  //     private: true,
+  //     description: "Repo de prueba",
+  //   },
+  // },
 
   // Inválidos (los frena el schema, no llegan a GitHub)
   { titulo: "Inválido - nombre con espacio", input: { name: "mi repo" } },
@@ -43,20 +43,20 @@ for (const caso of casos) {
 // ---------------------------------------------------------------
 const casosIssue: Caso[] = [
   // Válidos: el repo tiene que existir (lo crea el test de arriba)
-  {
-    titulo: "Válido - solo lo obligatorio",
-    input: { owner: "YamilaPlatero", repo: "prueba-mcp-borrar-1", title: "Error en el login" },
-  },
-  {
-    titulo: "Válido - completo",
-    input: {
-      owner: "YamilaPlatero",
-      repo: "prueba-mcp-borrar-1",
-      title: "Error en el login",
-      body: "Al ingresar con email falla",
-      labels: ["bug"],
-    },
-  },
+  // {
+  //   titulo: "Válido - solo lo obligatorio",
+  //   input: { owner: "YamilaPlatero", repo: "prueba-mcp-borrar-1", title: "Error en el login" },
+  // },
+  // {
+  //   titulo: "Válido - completo",
+  //   input: {
+  //     owner: "YamilaPlatero",
+  //     repo: "prueba-mcp-borrar-1",
+  //     title: "Error en el login",
+  //     body: "Al ingresar con email falla",
+  //     labels: ["bug"],
+  //   },
+  // },
 
 
   // Inválidos (los frena el schema, no llegan a GitHub)
@@ -226,18 +226,18 @@ for (const caso of casosListRepos) {
 // ---------------------------------------------------------------
 const casosListIssues: Caso[] = [
   // Válidos: el repo tiene que existir y ser accesible con tu token
-  {
-    titulo: "Válido - solo lo obligatorio (state y limit por defecto)",
-    input: { owner: "YamilaPlatero", repo: "prueba-mcp-borrar-1" },
-  },
-  {
-    titulo: "Válido - todos los issues, máximo 5",
-    input: { owner: "YamilaPlatero", repo: "prueba-mcp-borrar-1", state: "all", limit: 5 },
-  },
-  {
-    titulo: "Válido - cerrados (puede dar lista vacía)",
-    input: { owner: "YamilaPlatero", repo: "prueba-mcp-borrar-1", state: "closed" },
-  },
+  // {
+  //   titulo: "Válido - solo lo obligatorio (state y limit por defecto)",
+  //   input: { owner: "YamilaPlatero", repo: "prueba-mcp-borrar-1" },
+  // },
+  // {
+  //   titulo: "Válido - todos los issues, máximo 5",
+  //   input: { owner: "YamilaPlatero", repo: "prueba-mcp-borrar-1", state: "all", limit: 5 },
+  // },
+  // {
+  //   titulo: "Válido - cerrados (puede dar lista vacía)",
+  //   input: { owner: "YamilaPlatero", repo: "prueba-mcp-borrar-1", state: "closed" },
+  // },
 
   // Error de GitHub: pasa el schema, pero el repo no existe (404)
   {

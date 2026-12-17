@@ -5,6 +5,7 @@ import type {
 } from "../schemas/list-repositories.schema.js";
 import { ok, type ToolResult } from "../utils/error.js";
 import { githubRequest, octokit } from "../utils/github.js";
+import { logRequest } from "../utils/logger.js";
 
 // Forma mínima de un repositorio crudo de GitHub que nos interesa leer
 type RawRepo = {
@@ -29,6 +30,8 @@ function formatRepo(repo: RawRepo): RepositorySummary {
 export async function listRepositoriesHandler(
     input: ListRepositoriesInput
 ): Promise<ToolResult<ListRepositoriesOutput>> {
+    logRequest("listRepositoriesHandler", input);
+
     // Llamada real a GitHub, con reintentos y errores traducidos
     const result = await githubRequest(
         () =>

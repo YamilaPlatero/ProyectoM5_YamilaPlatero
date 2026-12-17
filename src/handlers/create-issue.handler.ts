@@ -4,10 +4,13 @@ import type {
 } from "../schemas/create-issue.schema.js";
 import { ok, type ToolResult } from "../utils/error.js";
 import { githubRequest, octokit } from "../utils/github.js";
+import { logRequest } from "../utils/logger.js";
 
 export async function createIssueHandler(
   input: CreateIssueInput
 ): Promise<ToolResult<CreateIssueOutput>> {
+  logRequest("createIssueHandler", input);
+
   // Llamada real a GitHub, con reintentos y errores traducidos
   const result = await githubRequest(
     () =>

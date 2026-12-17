@@ -5,6 +5,7 @@ import {
 } from "../schemas/list-issues.schema.js";
 import { ok, type ToolResult } from "../utils/error.js";
 import { githubRequest, octokit } from "../utils/github.js";
+import { logRequest } from "../utils/logger.js";
 
 // Forma mínima de un issue crudo de GitHub que nos interesa leer
 type RawIssue = {
@@ -35,6 +36,8 @@ function formatIssue(issue: RawIssue): IssueSummary {
 export async function listIssuesHandler(
   input: ListIssuesInput
 ): Promise<ToolResult<ListIssuesOutput>> {
+  logRequest("listIssuesHandler", input);
+
   // Llamada real a GitHub, con reintentos y errores traducidos
   const result = await githubRequest(
     () =>
