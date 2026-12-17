@@ -5,6 +5,8 @@
   "main": "index.js",
   "scripts": {
     "dev": "tsx src/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "test:manual": "tsx src/test.ts",
     "schemas": "tsx src/schemas/generate-schema.ts",
     "build": "tsc",
@@ -19,7 +21,8 @@
   "devDependencies": {
     "@types/node": "^26.6.6",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

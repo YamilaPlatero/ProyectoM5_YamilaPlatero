@@ -56,9 +56,9 @@ Funciona sobre transporte **Stdio** (`StdioServerTransport`) y registra el servi
 
 ## Tools disponibles
 
-El servidor registra 4 herramientas en `src/server.ts`:
+El servidor registra 5 herramientas en `src/server.ts`:
 
-### 1. `Crear-Respositorio`
+### 1. `Crear-Repositorio`
 Crea un repositorio nuevo y vacío en la cuenta personal de GitHub del usuario autenticado.
 - **Entrada:**
   - `name` (`string`, obligatorio): 2 a 100 caracteres (letras, números, `.`, `_`, `-`, sin espacios).
@@ -95,6 +95,20 @@ Lista los issues de un repositorio (excluye pull requests y no incluye el cuerpo
   - `limit` (`number`, opcional, entero entre `1` y `50`, por defecto `10`).
 - **Salida:** `total`, `hasMore`, `issues` (`number`, `title`, `state`, `author`, `labels`, `url`, `createdAt`).
 
+### 5. `list_repositories` *(solo lectura)*
+Lista los repositorios propios de la cuenta de GitHub autenticada, ordenados del más recientemente actualizado al más antiguo (no incluye repositorios de organizaciones ni colaboraciones).
+- **Entrada:**
+  - `visibility` (`"all" | "public" | "private"`, opcional, por defecto `"all"`).
+  - `limit` (`number`, opcional, entero entre `1` y `50`, por defecto `10`).
+  - `page` (`number`, opcional, entero desde `1`, por defecto `1`).
+- **Salida:** `page`, `total`, `hasMore`, `repositories` (`nombre`, `visibilidad`, `descripcion`, `url`, `ultimaActualizacion`).
+
+---
+
+## Logging sin romper el protocolo MCP
+
+Los 5 handlers invocan `logRequest(origen, data?)` (`src/utils/logger.ts`), que imprime las requests entrantes ya validadas por Zod usando `console.error(...)` hacia `stderr`. De este modo `stdout` permanece exclusivo para los mensajes JSON-RPC de `StdioServerTransport`.
+
 ---
 
 ## Uso en `mcp_config.json`
@@ -104,7 +118,7 @@ Para conectar este servidor desde un cliente MCP (por ejemplo Antigravity en `~/
 ```json
 {
   "mcpServers": {
-    "github-mcp-l2": {
+    "github-mcp-36": {
       "command": "node",
       "args": [
         "RUTA_ABSOLUTA_AL_PROYECTO/dist/index.js"
@@ -128,5 +142,5 @@ src/
 ├── handlers/         # Lógica de integración con GitHub (Octokit)
 ├── schemas/          # Contratos de entrada/salida con Zod
 ├── tools/            # Validación y definición de cada tool MCP
-└── utils/            # Cliente Octokit, traducción de errores y helpers
+└── utils/            # Cliente Octokit (github.ts), errores (error.ts) y logger stderr (logger.ts)
 ```
